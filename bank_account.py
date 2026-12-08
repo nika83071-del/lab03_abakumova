@@ -185,7 +185,18 @@ class BankAccount:
         print(f"   Статус: "
               f"{'  Активен' if self.__is_active else ' Заблокирован'}")
 
-
+    def apply_vip_bonus(self, entered_pin):
+        """Бонус +1% к ставке для VIP-клиентов (баланс > 200 000 руб.)."""
+        if not self.check_pin(entered_pin):
+            print(" Неверный PIN-код!")
+            return False
+        if self.__balance > 200000:
+            self.__interest_rate += 1.0
+            print(f" Применён VIP-бонус! Новая ставка: {self.__interest_rate}%")
+            return True
+        print(f"ℹ Баланс {self.__balance:.2f} руб. — недостаточно для VIP "
+              f"(нужно > 200 000 руб.)")
+        return False
 
 if __name__ == "__main__":
     acc1 = BankAccount("Иванов Иван", "Сбербанк", 100000, 1234, 8.5)
@@ -251,3 +262,4 @@ if __name__ == "__main__":
         acc1.interest_rate = 150
     except ValueError as e:
         print(f" Ошибка: {e}")
+
