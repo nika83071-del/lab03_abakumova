@@ -184,3 +184,70 @@ class BankAccount:
         print(f"   Ставка: {self.__interest_rate}% годовых")
         print(f"   Статус: "
               f"{'  Активен' if self.__is_active else ' Заблокирован'}")
+
+
+
+if __name__ == "__main__":
+    acc1 = BankAccount("Иванов Иван", "Сбербанк", 100000, 1234, 8.5)
+    acc2 = BankAccount("Петрова Мария", "Тинькофф", 250000, 5678, 10.0)
+    acc3 = BankAccount("Сидоров Пётр", "ВТБ", 50000, 9012, 7.0)
+
+    print("=== ИНФОРМАЦИЯ О СЧЕТАХ ===")
+    acc1.display_info()
+    acc2.display_info()
+    acc3.display_info()
+
+    print("\n=== ВНЕСЕНИЕ СРЕДСТВ ===")
+    acc1.deposit(50000, 1234)
+
+    print("\n=== СНЯТИЕ СРЕДСТВ ===")
+    acc2.withdraw(30000, 5678)
+
+    print("\n=== ПЕРЕВОД МЕЖДУ СЧЕТАМИ ===")
+    acc1.transfer(acc3, 20000, 1234)
+
+    print("\n=== РАСЧЁТ ПРОЦЕНТОВ (12 МЕСЯЦЕВ) ===")
+    for acc in [acc1, acc2, acc3]:
+        final = acc.calculate_interest(months=12, capitalization=True)
+        profit = acc.calculate_profit(months=12, capitalization=True)
+        print(f"{acc.account_holder}: итог = {final:.2f} руб., "
+              f"прибыль = {profit:.2f} руб.")
+
+    print("\n=== СРАВНЕНИЕ СЧЕТОВ ===")
+    acc1.compare_with(acc2)
+    acc2.compare_with(acc3)
+
+    print("\n=== ИТОГОВАЯ ЗАДАЧА ===")
+    accounts = [acc1, acc2, acc3]
+    richest = max(accounts, key=lambda a: a.balance)
+    profitable = max(accounts, key=lambda a: a.calculate_profit(months=12))
+    print(f" Самый богатый клиент: {richest.account_holder} "
+          f"({richest.balance:.2f} руб.)")
+    print(f" Самый прибыльный вклад: {profitable.account_holder} "
+          f"(прибыль {profitable.calculate_profit(months=12):.2f} руб.)")
+    total = sum(a.balance for a in accounts)
+    print(f"\n Общий баланс всех клиентов: {total:.2f} руб.")
+
+    print("\n=== БЛОКИРОВКА СЧЁТА ===")
+    acc3.block()
+    acc3.deposit(10000, 9012)
+    acc3.unblock(9012)
+    acc3.deposit(10000, 9012)
+
+    print("\n=== ПРОВЕРКА ИНВАРИАНТОВ ===")
+    try:
+        bad_acc = BankAccount("Тест", "Банк", -100, 1234, 5)
+    except ValueError as e:
+        print(f" Ошибка: {e}")
+    try:
+        acc1.balance = -500
+    except ValueError as e:
+        print(f" Ошибка: {e}")
+    try:
+        acc1.pin = 123
+    except ValueError as e:
+        print(f" Ошибка: {e}")
+    try:
+        acc1.interest_rate = 150
+    except ValueError as e:
+        print(f" Ошибка: {e}")
