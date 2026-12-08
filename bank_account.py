@@ -198,6 +198,11 @@ class BankAccount:
               f"(нужно > 200 000 руб.)")
         return False
 
+    def temporary_debug_method(self):
+
+        print("плохой коммит")
+        return None
+    
 if __name__ == "__main__":
     acc1 = BankAccount("Иванов Иван", "Сбербанк", 100000, 1234, 8.5)
     acc2 = BankAccount("Петрова Мария", "Тинькофф", 250000, 5678, 10.0)
